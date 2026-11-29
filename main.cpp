@@ -515,11 +515,11 @@ private:
                     if (String_To_TransRot(raw_data, transrot)) {
                         float tilt_cos = std::cos(transrot.pitch) * std::cos(transrot.roll);
                         tilt_cos = (tilt_cos > 0.01f) ? tilt_cos : 0.01f;
-
+                        
                         if (filter_height == -1000.00f) {
-                            filter_height = transrot.tof * tilt_cos * 0.02f;
+                            filter_height = (transrot.tof+20) * tilt_cos * 0.02f;
                         } else {
-                            filter_height += 0.1f * (transrot.tof * tilt_cos * 0.02f - filter_height);
+                            filter_height += 0.1f * ((transrot.tof+20) * tilt_cos * 0.02f - filter_height);
                         }
                         raw_filtered_height = filter_height;
                         cur_height = raw_filtered_height + offset;
