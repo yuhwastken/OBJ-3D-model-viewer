@@ -1,6 +1,6 @@
 # 3D Model Interactive Slicer (MPU + ToF + VTK)
 
-A C++ application built with the **Visualization Toolkit (VTK)** that reads real-time orientation (MPU) and distance (Time-of-Flight) sensor data over a serial port to dynamically slice a 3D mesh, allowing users to inspect the interior of a 3D model in real time.
+A C++ application built with the **Visualization Toolkit (VTK) and Qt6** that reads real-time orientation (MPU) and distance (Time-of-Flight) sensor data over a serial port to dynamically slice multiples 3D mesh, allowing users to inspect the interior of multiple 3D models in real time.
 
 ## Features
 
@@ -28,44 +28,32 @@ roll,pitch,yaw,distance\n
 ```
 
 ## Prerequisites
-
+- **Qt6 Creator** (Qt 6.12 or later)
 - **C++ Compiler** (C++11 or later)
 - **VTK (Visualization Toolkit)** (version 8.x or 9.x)
 - **CMake** (recommended for building VTK projects)
 - **`serialib`** library (included in `serial_input/serialib.h`)
-
+  
 ## Setup & Usage
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/yourusername/your-repo-name.git
-   cd your-repo-name
-   ```
 
-2. **Configure the Serial Port:**
-   Update the `SERIAL_PORT` macro in `main.cpp` to match your system's port:
-   ```cpp
-   // Windows
-   #define SERIAL_PORT "\\\\.\\COM1"
+Use Qt Creator and import the project with **CMakeLists.txt** file.
+Build the project in Qt Creator
 
-   // Linux / macOS
-   #define SERIAL_PORT "/dev/ttyUSB0"
-   ```
+**Linux** (Tested in Fedora 45, KDE Plasma, Wayland Compositor)
+  ```text
+  sudo dnf install vtk-devel vtk-qt
+  ```
+  and also install Qt
 
-3. **Prepare 3D Assets:**
-   Ensure your `.obj` model and `.png` texture files are placed in the working directory where the executable runs (default in `main.cpp`: `chibi.obj` and `chibi.png`).
+**Prepare 3D Assets:**
+   Ensure your `.obj` model and `.png` texture files have the same name (object.obj and object.png) and are placed in the working directory where the executable runs .
 
-4. **Build and Run:**
-   Compile the project using CMake or your preferred build system linked against VTK, then run the executable:
-   ```bash
-   mkdir build && cd build
-   cmake ..
-   make
-   ./your_executable_name
-   ```
 
 ## Controls
-
+- **Choose connecting USB port**: choose the connecting USB of the Microcontroller and press "Connect".
+- **Press Reset Clipping Plane**.
+- **Import 3D assets**: Select the .obj file, software will auto choose the .png file that has same name as texture for the model.
 - **Left Click + Drag:** Rotate the 3D camera around the model.
 - **Right Click + Drag / Scroll Wheel:** Zoom in and out to inspect the clipped interior.
 - **Middle Click + Drag:** Pan the camera.
