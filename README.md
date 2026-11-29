@@ -32,7 +32,7 @@ roll,pitch,yaw,distance\n
 - **C++ Compiler** (C++11 or later)
 - **VTK (Visualization Toolkit)** (version 8.x or 9.x)
 - **CMake** (recommended for building VTK projects)
-- **`serialib`** library (included in `serial_input/serialib.h`)
+- **`serialib`** library (included in `serial_input/serialib.h`) (https://github.com/imabot2/serialib)
   
 ## Setup & Usage
 
