@@ -1,39 +1,38 @@
-cmake_minimum_required(VERSION 3.12 FATAL_ERROR)
-project(VTK_Slicer)
+cmake_minimum_required(VERSION 3.16)
+project(QtVtkSlicer LANGUAGES CXX)
 
-# Find the VTK package (Version 9+)
-find_package(VTK COMPONENTS
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(Qt6 REQUIRED COMPONENTS Widgets OpenGLWidgets)
+find_package(VTK REQUIRED COMPONENTS
+  CommonCore
+  CommonDataModel
+  FiltersCore
+  IOGeometry
+  IOImage
+  InteractionStyle
+  InteractionWidgets
+  RenderingAnnotation
   RenderingCore
-    RenderingOpenGL2
-    InteractionStyle
-    InteractionWidgets
-    RenderingAnnotation #
-    CommonCore
-    FiltersCore
-    IOGeometry
-    IOImage
-    RenderingCore
-    RenderingOpenGL2
-    InteractionStyle
-    REQUIRED
+  RenderingOpenGL2
+  GUISupportQt
 )
 
-# 1. Add ALL necessary source files to the executable target
-add_executable(vtk_slicer
-    main.cpp
-    serial_input/serialib.cpp
+qt_standard_project_setup()
+
+qt_add_executable(QtVtkSlicer
+  main.cpp
+  serial_input/serialib.cpp
 )
 
-# 2. Tell the compiler where to find serialib.h
-target_include_directories(vtk_slicer PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/serial_input
+target_link_libraries(QtVtkSlicer PRIVATE
+  Qt6::Widgets
+  Qt6::OpenGLWidgets
+  ${VTK_LIBRARIES}
 )
 
-# Link the required VTK modules
-target_link_libraries(vtk_slicer PRIVATE ${VTK_LIBRARIES})
-
-# VTK 9 requires this auto-initialization macro for the rendering backend
 vtk_module_autoinit(
-  TARGETS vtk_slicer
+  TARGETS QtVtkSlicer
   MODULES ${VTK_LIBRARIES}
 )
